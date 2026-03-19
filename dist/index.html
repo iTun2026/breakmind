@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8' />
+<meta name='viewport' content='width=device-width, initial-scale=1.0' />
+<title>Pausa Activa</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class='bg-black w-screen h-screen'>
+<div id="app" class='w-full h-full p-4'>
+  <div class='grid grid-cols-2 grid-rows-2 gap-4 w-full h-[85%]'>
+    <div id='c0' class='border-4 border-white bg-blue-500 rounded-xl cursor-pointer'></div>
+    <div id='c1' class='border-4 border-white bg-yellow-400 rounded-xl cursor-pointer'></div>
+    <div id='c2' class='border-4 border-white bg-red-500 rounded-xl cursor-pointer'></div>
+    <div id='c3' class='border-4 border-white bg-green-500 rounded-xl cursor-pointer'></div>
+  </div>
+  <div id='seq' class='mt-4 text-white text-center text-xl'>(vacío)</div>
+  <div class='mt-4 flex justify-center'>
+    <button id='reset' class='bg-white text-black px-6 py-3 rounded-xl text-lg'>Reiniciar</button>
+  </div>
+</div>
+<script>
+const colors = [
+  {id:'AZUL', base:'bg-blue-500', hi:'bg-blue-700'},
+  {id:'AMARILLO', base:'bg-yellow-400', hi:'bg-yellow-600'},
+  {id:'ROJO', base:'bg-red-500', hi:'bg-red-700'},
+  {id:'VERDE', base:'bg-green-500', hi:'bg-green-700'}
+];
+let sequence = [];
+
+colors.forEach((c, i) => {
+  const el=document.getElementById('c'+i);
+  el.addEventListener('click',()=>{
+    sequence.push(c.id);
+    document.getElementById('seq').textContent = sequence.join(', ');
+    el.classList.remove(c.base);
+    el.classList.add(c.hi);
+    setTimeout(()=>{
+      el.classList.remove(c.hi);
+      el.classList.add(c.base);
+    },500);
+  });
+});
+
+document.getElementById('reset').onclick = ()=>{
+  sequence = [];
+  document.getElementById('seq').textContent='(vacío)';
+};
+</script>
+</body>
+</html>
